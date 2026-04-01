@@ -1,0 +1,403 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+/* App background */
+body {
+  margin: 0;
+  background-color: #05080f;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(255, 215, 0, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(0, 75, 160, 0.06) 0%, transparent 50%);
+  min-height: 100vh;
+  color: #f0f0f0;
+  font-family: 'Poppins', sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+/* 3D lift effect on hover */
+.card-3d {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+.card-3d:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(2deg);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.08);
+}
+
+/* Gold glow text */
+.gold-text {
+  color: #ffd700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+/* Team glow border */
+.team-glow {
+  box-shadow: 0 0 30px var(--team-glow);
+}
+
+/* Probability bar animation */
+.prob-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd700, #ff8c00);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animated gradient border */
+.gradient-border {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #ffd700, transparent, #004ba0);
+  z-index: -1;
+}
+
+/* Shine effect */
+@keyframes shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+.shine {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+  background-size: 200% auto;
+  animation: shine 3s linear infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.float-anim {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.7);
+  }
+}
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes blinkDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+.blink-dot {
+  animation: blinkDot 1.2s ease-in-out infinite;
+}
+
+@keyframes coinSpin {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+.coin-spin {
+  animation: coinSpin 1.5s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.loader-ball {
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  border: 3px solid rgba(255, 215, 0, 0.6);
+  border-top-color: #ffd700;
+  border-bottom-color: #ff8c00;
+  animation: spin 1s linear infinite;
+  position: relative;
+}
+.loader-ball::before,
+.loader-ball::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.loader-ball::before {
+  top: 18px;
+}
+.loader-ball::after {
+  bottom: 18px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stadium-silhouette {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 140px;
+  background: linear-gradient(to top, rgba(13, 25, 45, 0.85), transparent),
+    radial-gradient(circle at 15% 100%, rgba(255, 215, 0, 0.1), transparent 40%),
+    radial-gradient(circle at 75% 100%, rgba(0, 120, 188, 0.2), transparent 40%);
+  mask-image: linear-gradient(to top, black 40%, transparent 100%);
+}
+
+.cricket-particle {
+  position: absolute;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  opacity: 0.4;
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Skeleton animation */
+@keyframes skeleton {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Enhanced glass card with inner highlight */
+.glass-card-enhanced {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Inner highlight on glass cards */
+.glass-card-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+/* Glow effect on glass card hover */
+.glass-card-enhanced::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Shine sweep animation on hover */
+@keyframes shineSweep {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.glass-card-enhanced:hover::after {
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shineSweep 0.6s ease-in-out;
+}
+
+/* Parallax text layers */
+.parallax-layer {
+  will-change: transform;
+  position: relative;
+}
+
+.parallax-layer-slow {
+  transform: translateZ(-2px) scale(1.002);
+  will-change: transform;
+}
+
+.parallax-layer-medium {
+  transform: translateZ(-1px) scale(1.001);
+  will-change: transform;
+}
+
+.parallax-layer-fast {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Fade in from top */
+@keyframes fadeInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-from-top {
+  animation: fadeInFromTop 0.6s ease-out;
+}
+
+/* Fade up on scroll */
+@keyframes fadeUpOnScroll {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up-on-scroll {
+  animation: fadeUpOnScroll 0.6s ease-out;
+}
+
+/* Stagger animation for children */
+.motion-stagger-container > * {
+  animation: fadeUpOnScroll 0.6s ease-out;
+}
+
+.motion-stagger-container > *:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.motion-stagger-container > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.motion-stagger-container > *:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.motion-stagger-container > *:nth-child(n + 4) {
+  animation-delay: calc(0.1s * (var(--child-index, 3) - 3));
+}
+
+/* Glow pulse effect */
+@keyframes glowPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.4));
+  }
+}
+
+.glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.bounce-anim {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* Scale up on hover */
+.scale-on-hover {
+  transition: transform 0.3s ease;
+}
+
+.scale-on-hover:hover {
+  transform: scale(1.05);
+}
+
+/* Mobile responsive fixes */
+@media (max-width: 768px) {
+  .glass-card-enhanced {
+    border-radius: 16px;
+    padding: 1rem;
+  }
+
+  .gold-text {
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+  }
+
+  .parallax-layer-slow {
+    transform: translateZ(-1px) scale(1.001);
+  }
+
+  .parallax-layer-medium {
+    transform: translateZ(-0.5px) scale(1.0005);
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "match_winner_accuracy": 0.48068669527896996,
+  "runs_predictor_r2": 0.6318190097808838,
+  "runs_predictor_mae": 14.122693061828613,
+  "playoff_accuracy": 0.9629629629629629
+}
